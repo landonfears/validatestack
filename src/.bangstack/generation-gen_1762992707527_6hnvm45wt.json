@@ -1,0 +1,443 @@
+[
+  {
+    "timestamp": "2025-11-13T00:11:47.561Z",
+    "level": "info",
+    "message": "generation.config_loaded",
+    "context": {
+      "correlation_id": "gen_1762992707527_6hnvm45wt",
+      "config_name": "validatestack",
+      "config_version": "1.0.0",
+      "config_type": "fullstack",
+      "has_backend": true,
+      "has_frontend": false,
+      "has_auth": false,
+      "models_count": 6,
+      "actions_count": 13
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.562Z",
+    "level": "info",
+    "message": "generation.pipeline_started",
+    "context": {
+      "correlation_id": "gen_1762992707527_6hnvm45wt",
+      "project_path": "/Users/landonfears/Development/bangstack/test-apps/validatestack",
+      "output_dir": "src",
+      "use_ai": false,
+      "dry_run": false
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.567Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "DesignSystemGenerator",
+      "pass": 0,
+      "description": "Generates foundational design system (UI components, design tokens, Tailwind config)",
+      "files_generated": 7,
+      "duration_ms": 5,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "frontend/src/components/ui/badge.tsx",
+        "frontend/src/components/ui/button.tsx",
+        "frontend/src/components/ui/card.tsx",
+        "frontend/src/components/ui/select.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js",
+        "frontend/src/lib/utils.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.568Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "ModelGenerator",
+      "pass": 1,
+      "description": "Generates TypeScript interfaces and Zod schemas from models",
+      "files_generated": 7,
+      "duration_ms": 1,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "models/User.ts",
+        "models/Validation.ts",
+        "models/MarketAnalysis.ts",
+        "models/CompetitorAnalysis.ts",
+        "models/SeoAnalysis.ts",
+        "models/RiskAssessment.ts",
+        "models/index.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.568Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "BackendGenerator",
+      "pass": 2,
+      "description": "Generates backend infrastructure (database, server, API routes)",
+      "files_generated": 7,
+      "duration_ms": 0,
+      "warnings_count": 2,
+      "errors_count": 0,
+      "file_paths": [
+        "prisma/schema.prisma",
+        "lib/db.ts",
+        "server.ts",
+        "routes/index.ts",
+        "package.json",
+        "tsconfig.json",
+        ".env.example"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.569Z",
+    "level": "warn",
+    "message": "generator.warnings",
+    "context": {
+      "generator": "BackendGenerator",
+      "pass": 2,
+      "description": "Generates backend infrastructure (database, server, API routes)",
+      "warnings": [
+        "Run: npm install && npx prisma generate && npx prisma db push",
+        "Set DATABASE_URL in your .env file"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.569Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "AuthenticationGenerator",
+      "pass": 2,
+      "description": "Generates complete authentication system from config",
+      "files_generated": 0,
+      "duration_ms": 0,
+      "warnings_count": 1,
+      "errors_count": 0,
+      "file_paths": []
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.569Z",
+    "level": "warn",
+    "message": "generator.warnings",
+    "context": {
+      "generator": "AuthenticationGenerator",
+      "pass": 2,
+      "description": "Generates complete authentication system from config",
+      "warnings": [
+        "Authentication not enabled - skipping generation"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.570Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "ActionGenerator",
+      "pass": 3,
+      "description": "Generates TypeScript function stubs from actions",
+      "files_generated": 14,
+      "duration_ms": 1,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "actions/CreateUser.ts",
+        "actions/LoginUser.ts",
+        "actions/SubmitValidation.ts",
+        "actions/GetValidation.ts",
+        "actions/ListValidations.ts",
+        "actions/GatherMarketData.ts",
+        "actions/AnalyzeCompetitors.ts",
+        "actions/EvaluateSeoOpportunity.ts",
+        "actions/AssessRisks.ts",
+        "actions/GenerateReport.ts",
+        "actions/ReviewValidationData.ts",
+        "actions/CreateCheckoutSession.ts",
+        "actions/HandleWebhook.ts",
+        "actions/index.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.571Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "TestGenerator",
+      "pass": 4,
+      "description": "Generates Vitest test scaffolds from actions",
+      "files_generated": 13,
+      "duration_ms": 1,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "tests/actions/CreateUser.test.ts",
+        "tests/actions/LoginUser.test.ts",
+        "tests/actions/SubmitValidation.test.ts",
+        "tests/actions/GetValidation.test.ts",
+        "tests/actions/ListValidations.test.ts",
+        "tests/actions/GatherMarketData.test.ts",
+        "tests/actions/AnalyzeCompetitors.test.ts",
+        "tests/actions/EvaluateSeoOpportunity.test.ts",
+        "tests/actions/AssessRisks.test.ts",
+        "tests/actions/GenerateReport.test.ts",
+        "tests/actions/ReviewValidationData.test.ts",
+        "tests/actions/CreateCheckoutSession.test.ts",
+        "tests/actions/HandleWebhook.test.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.571Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "IntegrationTestGenerator",
+      "pass": 5,
+      "description": "Generates API integration tests for backend endpoints",
+      "files_generated": 1,
+      "duration_ms": 0,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "tests/integration/api.test.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.572Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "ComponentGenerator",
+      "pass": 5,
+      "description": "Generates component factory functions with DI and lifecycle hooks",
+      "files_generated": 5,
+      "duration_ms": 1,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "components/AuthService.ts",
+        "components/ValidationService.ts",
+        "components/ResearchEngine.ts",
+        "components/ReportGenerator.ts",
+        "components/PaymentService.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.572Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "ObservabilityGenerator",
+      "pass": 6,
+      "description": "Generates observability infrastructure (logging, tracing, metrics)",
+      "files_generated": 5,
+      "duration_ms": 0,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "lib/observability/logger.ts",
+        "lib/observability/tracer.ts",
+        "lib/observability/metrics.ts",
+        "lib/observability/sanitizer.ts",
+        "lib/observability/index.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.578Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "FrontendGenerator",
+      "pass": 7,
+      "description": "Generates React frontend with Vite, TypeScript, and Tailwind CSS",
+      "files_generated": 20,
+      "duration_ms": 6,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "frontend/.gitignore",
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/postcss.config.js",
+        "frontend/src/App.tsx",
+        "frontend/src/components/ui/badge.tsx",
+        "frontend/src/components/ui/button.tsx",
+        "frontend/src/components/ui/card.tsx",
+        "frontend/src/components/ui/select.tsx",
+        "frontend/src/index.css",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/utils.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/vite-env.d.ts",
+        "frontend/tailwind.config.js",
+        "frontend/tsconfig.json",
+        "frontend/tsconfig.node.json",
+        "frontend/vite.config.ts",
+        "frontend/src/pages/Users.tsx"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.578Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "E2ETestGenerator",
+      "pass": 8,
+      "description": "Generates E2E tests with Playwright for full-stack applications",
+      "files_generated": 8,
+      "duration_ms": 0,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "frontend/playwright.config.ts",
+        "frontend/package.json",
+        "frontend/e2e/setup.ts",
+        "frontend/e2e/helpers/test-data.ts",
+        "frontend/e2e/helpers/auth.ts",
+        "frontend/e2e/tests/auth.spec.ts",
+        "frontend/e2e/helpers/page-objects.ts",
+        "frontend/e2e/tests/home.spec.ts"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.579Z",
+    "level": "info",
+    "message": "generator.completed",
+    "context": {
+      "generator": "SetupGenerator",
+      "pass": 8,
+      "description": "Generates setup scripts and project documentation",
+      "files_generated": 3,
+      "duration_ms": 1,
+      "warnings_count": 0,
+      "errors_count": 0,
+      "file_paths": [
+        "setup.sh",
+        "dev.sh",
+        "README.md"
+      ]
+    }
+  },
+  {
+    "timestamp": "2025-11-13T00:11:47.580Z",
+    "level": "info",
+    "message": "generation.pipeline_completed",
+    "context": {
+      "correlation_id": "gen_1762992707527_6hnvm45wt",
+      "files_generated": 90,
+      "duration_ms": 16,
+      "warnings_count": 3,
+      "errors_count": 0,
+      "fatal_errors_count": 0,
+      "file_paths": [
+        "frontend/src/components/ui/badge.tsx",
+        "frontend/src/components/ui/button.tsx",
+        "frontend/src/components/ui/card.tsx",
+        "frontend/src/components/ui/select.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js",
+        "frontend/src/lib/utils.ts",
+        "models/User.ts",
+        "models/Validation.ts",
+        "models/MarketAnalysis.ts",
+        "models/CompetitorAnalysis.ts",
+        "models/SeoAnalysis.ts",
+        "models/RiskAssessment.ts",
+        "models/index.ts",
+        "prisma/schema.prisma",
+        "lib/db.ts",
+        "server.ts",
+        "routes/index.ts",
+        "package.json",
+        "tsconfig.json",
+        ".env.example",
+        "actions/CreateUser.ts",
+        "actions/LoginUser.ts",
+        "actions/SubmitValidation.ts",
+        "actions/GetValidation.ts",
+        "actions/ListValidations.ts",
+        "actions/GatherMarketData.ts",
+        "actions/AnalyzeCompetitors.ts",
+        "actions/EvaluateSeoOpportunity.ts",
+        "actions/AssessRisks.ts",
+        "actions/GenerateReport.ts",
+        "actions/ReviewValidationData.ts",
+        "actions/CreateCheckoutSession.ts",
+        "actions/HandleWebhook.ts",
+        "actions/index.ts",
+        "tests/actions/CreateUser.test.ts",
+        "tests/actions/LoginUser.test.ts",
+        "tests/actions/SubmitValidation.test.ts",
+        "tests/actions/GetValidation.test.ts",
+        "tests/actions/ListValidations.test.ts",
+        "tests/actions/GatherMarketData.test.ts",
+        "tests/actions/AnalyzeCompetitors.test.ts",
+        "tests/actions/EvaluateSeoOpportunity.test.ts",
+        "tests/actions/AssessRisks.test.ts",
+        "tests/actions/GenerateReport.test.ts",
+        "tests/actions/ReviewValidationData.test.ts",
+        "tests/actions/CreateCheckoutSession.test.ts",
+        "tests/actions/HandleWebhook.test.ts",
+        "tests/integration/api.test.ts",
+        "components/AuthService.ts",
+        "components/ValidationService.ts",
+        "components/ResearchEngine.ts",
+        "components/ReportGenerator.ts",
+        "components/PaymentService.ts",
+        "lib/observability/logger.ts",
+        "lib/observability/tracer.ts",
+        "lib/observability/metrics.ts",
+        "lib/observability/sanitizer.ts",
+        "lib/observability/index.ts",
+        "frontend/.gitignore",
+        "frontend/index.html",
+        "frontend/package.json",
+        "frontend/postcss.config.js",
+        "frontend/src/App.tsx",
+        "frontend/src/components/ui/badge.tsx",
+        "frontend/src/components/ui/button.tsx",
+        "frontend/src/components/ui/card.tsx",
+        "frontend/src/components/ui/select.tsx",
+        "frontend/src/index.css",
+        "frontend/src/lib/api.ts",
+        "frontend/src/lib/utils.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/vite-env.d.ts",
+        "frontend/tailwind.config.js",
+        "frontend/tsconfig.json",
+        "frontend/tsconfig.node.json",
+        "frontend/vite.config.ts",
+        "frontend/src/pages/Users.tsx",
+        "frontend/playwright.config.ts",
+        "frontend/package.json",
+        "frontend/e2e/setup.ts",
+        "frontend/e2e/helpers/test-data.ts",
+        "frontend/e2e/helpers/auth.ts",
+        "frontend/e2e/tests/auth.spec.ts",
+        "frontend/e2e/helpers/page-objects.ts",
+        "frontend/e2e/tests/home.spec.ts",
+        "setup.sh",
+        "dev.sh",
+        "README.md"
+      ]
+    }
+  }
+]

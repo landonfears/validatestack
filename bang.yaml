@@ -1,0 +1,815 @@
+name: validatestack
+version: 1.0.0
+description: AI-powered SaaS idea validation platform - get comprehensive market analysis in minutes
+type: fullstack
+
+metadata:
+  philosophy: "Prevent founders from wasting months building products nobody wants"
+  development_approach: "Automated data collection → Manual approval → Gradual automation"
+  slogan: "Find out if your SaaS idea is worth building - in 5 minutes"
+  documentation:
+    - "README.md - Project overview and setup instructions"
+    - "HANDOFF.md - Complete technical context for new sessions"
+    - "SESSION_SUMMARY.md - Previous session work summary"
+    - "V1_COMPLETION.md - MVP completion report and launch guide"
+    - "LAUNCH_CHECKLIST.md - Step-by-step deployment and marketing"
+    - "FINAL_HANDOFF.md - Complete handoff for moving to separate repo"
+    - "RESEARCH_PIPELINE.md - Research methodology and data sources"
+    - "RELEASE_PROCESS.md - Version management workflow"
+    - "IMPLEMENTATION_PLAN.md - 6-week roadmap"
+  notes:
+    - "Phase 1: Free tier APIs, manual evaluation (validations 1-50)"
+    - "Phase 2: Paid APIs, semi-automated (validations 50-100)"
+    - "Phase 3: Full automation when confidence > 85% (validations 100+)"
+    - "Data sources evolve: Google Trends → Crunchbase → SimilarWeb → Full suite"
+    - "v1.0.0: ✅ COMPLETE - Backend + Frontend working end-to-end"
+    - "v1.0.0: Free tier only - no payment required"
+    - "v1.1.0: Add payment + subscription tiers"
+    - "v2.0.0: Add CLI interface (npx validatestack validate 'idea')"
+  tags:
+    - "saas-validation"
+    - "market-research"
+    - "ai-powered"
+    - "startup-tools"
+  repository: "https://github.com/yourusername/validatestack"
+  current_status: "✅ v1.0.0 MVP COMPLETE - Backend API + Frontend UI fully working!"
+  roadmap:
+    v1.0.0: "Web UI + GatherMarketData (free, unlimited)"
+    v1.1.0: "Add payments, subscription tiers, rate limits"
+    v1.2.0: "Add AnalyzeCompetitors + EvaluateSeoOpportunity"
+    v1.3.0: "Add GenerateReport (AI synthesis)"
+    v2.0.0: "Add CLI interface for power users"
+    v2.1.0: "Add ReviewValidationData (manual approval workflow)"
+
+actors:
+  - name: founder
+    role: authenticated
+    description: "Startup founder validating their SaaS idea"
+
+  - name: admin
+    role: authenticated
+    description: "Platform administrator managing validations and monitoring"
+
+models:
+  - name: User
+    description: "Platform user (founder)"
+    fields:
+      - name: id
+        type: string
+        description: "Unique user ID"
+      - name: email
+        type: string
+        description: "User email address"
+      - name: name
+        type: string
+        description: "User full name"
+      - name: subscription_tier
+        type: string
+        description: "free, starter, pro, agency"
+      - name: validations_remaining
+        type: number
+        description: "Number of validations left this month"
+      - name: created_at
+        type: date
+        description: "Account creation date"
+
+  - name: Validation
+    description: "A SaaS idea validation request and report"
+    fields:
+      - name: id
+        type: string
+        description: "Unique validation ID"
+      - name: user_id
+        type: string
+        description: "Owner of this validation"
+      - name: idea_description
+        type: string
+        description: "The SaaS idea being validated"
+      - name: target_market
+        type: string
+        description: "Target audience/market"
+      - name: status
+        type: string
+        description: "pending, researching, analyzing, completed, failed"
+      - name: report
+        type: json
+        description: "Generated validation report"
+      - name: recommendation
+        type: string
+        description: "BUILD, PIVOT, STOP"
+      - name: score
+        type: number
+        description: "Overall viability score 0-100"
+      - name: created_at
+        type: date
+        description: "When validation was requested"
+      - name: completed_at
+        type: date
+        description: "When report was generated"
+
+  - name: MarketAnalysis
+    description: "Market research data for an idea"
+    fields:
+      - name: id
+        type: string
+        description: "Unique analysis ID"
+      - name: validation_id
+        type: string
+        description: "Associated validation"
+      - name: market_size
+        type: number
+        description: "Total addressable market in USD"
+      - name: growth_rate
+        type: number
+        description: "Annual market growth percentage"
+      - name: search_volume
+        type: number
+        description: "Monthly search volume for keywords"
+      - name: trends_data
+        type: json
+        description: "Google Trends data"
+      - name: willingness_to_pay
+        type: json
+        description: "Estimated pricing range"
+
+  - name: CompetitorAnalysis
+    description: "Competition research data"
+    fields:
+      - name: id
+        type: string
+        description: "Unique analysis ID"
+      - name: validation_id
+        type: string
+        description: "Associated validation"
+      - name: competitor_count
+        type: number
+        description: "Number of direct competitors found"
+      - name: top_competitors
+        type: array
+        description: "List of top 5 competitors"
+      - name: market_saturation
+        type: string
+        description: "LOW, MEDIUM, HIGH, VERY_HIGH"
+      - name: funding_levels
+        type: json
+        description: "Competitor funding information"
+      - name: differentiation_score
+        type: number
+        description: "How unique is this idea (0-100)"
+
+  - name: SeoAnalysis
+    description: "SEO opportunity analysis"
+    fields:
+      - name: id
+        type: string
+        description: "Unique analysis ID"
+      - name: validation_id
+        type: string
+        description: "Associated validation"
+      - name: primary_keywords
+        type: array
+        description: "Main keywords to target"
+      - name: keyword_difficulty
+        type: string
+        description: "EASY, MEDIUM, HARD, VERY_HARD"
+      - name: opportunity_score
+        type: number
+        description: "SEO opportunity rating 0-10"
+      - name: content_gap_analysis
+        type: json
+        description: "Content opportunities vs competitors"
+
+  - name: RiskAssessment
+    description: "Risk analysis for the idea"
+    fields:
+      - name: id
+        type: string
+        description: "Unique assessment ID"
+      - name: validation_id
+        type: string
+        description: "Associated validation"
+      - name: technical_complexity
+        type: string
+        description: "LOW, MEDIUM, HIGH"
+      - name: funding_required
+        type: number
+        description: "Estimated capital needed in USD"
+      - name: time_to_revenue
+        type: number
+        description: "Estimated months to first revenue"
+      - name: success_probability
+        type: number
+        description: "Success likelihood percentage 0-100"
+      - name: key_risks
+        type: array
+        description: "List of main risk factors"
+
+actions:
+  # User Management
+  - name: CreateUser
+    description: "Register a new user account"
+    actor: founder
+    status: stub
+    version: "1.0.0"
+    inputs:
+      - name: email
+        type: string
+        required: true
+      - name: password
+        type: string
+        required: true
+      - name: name
+        type: string
+        required: true
+    outputs:
+      - name: user
+        type: json
+        required: true
+        properties:
+          - name: id
+            type: string
+            required: true
+          - name: email
+            type: string
+            required: true
+          - name: subscription_tier
+            type: string
+            required: true
+    file_path: "src/actions/create-user.ts"
+    test_file: "tests/actions/create-user.test.ts"
+    protocol:
+      type: http
+      method: POST
+      path: /api/auth/register
+
+  - name: LoginUser
+    description: "Authenticate user and create session"
+    actor: founder
+    inputs:
+      - name: email
+        type: string
+        required: true
+      - name: password
+        type: string
+        required: true
+    outputs:
+      - name: token
+        type: string
+        required: true
+      - name: user
+        type: json
+        required: true
+    file_path: "src/actions/login-user.ts"
+    test_file: "tests/actions/login-user.test.ts"
+    protocol:
+      type: http
+      method: POST
+      path: /api/auth/login
+
+  # Validation Workflow
+  - name: SubmitValidation
+    description: "Submit a new SaaS idea for validation with smart keyword extraction, dual market analysis (solution + problem space), and actionable insights generation"
+    actor: founder
+    status: implemented
+    version: "1.0.0"
+    inputs:
+      - name: idea_description
+        type: string
+        required: true
+      - name: target_market
+        type: string
+        required: false
+    outputs:
+      - name: validation
+        type: json
+        required: true
+        properties:
+          - name: id
+            type: string
+            required: true
+          - name: status
+            type: string
+            required: true
+          - name: estimated_completion
+            type: date
+            required: true
+    file_path: "src/actions/submit-validation.ts"
+    test_file: "tests/actions/submit-validation.test.ts"
+    protocol:
+      type: http
+      method: POST
+      path: /api/validations
+
+  - name: GetValidation
+    description: "Retrieve a validation report"
+    actor: founder
+    inputs:
+      - name: id
+        type: string
+        required: true
+    outputs:
+      - name: validation
+        type: json
+        required: true
+        properties:
+          - name: id
+            type: string
+            required: true
+          - name: status
+            type: string
+            required: true
+          - name: report
+            type: json
+            required: false
+          - name: recommendation
+            type: string
+            required: false
+    file_path: "src/actions/get-validation.ts"
+    test_file: "tests/actions/get-validation.test.ts"
+    protocol:
+      type: http
+      method: GET
+      path: /api/validations/:id
+
+  - name: ListValidations
+    description: "List all user's validations"
+    actor: founder
+    inputs:
+      - name: user_id
+        type: string
+        required: true
+    outputs:
+      - name: validations
+        type: array
+        required: true
+        items:
+          type: json
+    file_path: "src/actions/list-validations.ts"
+    test_file: "tests/actions/list-validations.test.ts"
+    protocol:
+      type: http
+      method: GET
+      path: /api/validations
+
+  # Research Pipeline (see RESEARCH_PIPELINE.md for detailed methodology)
+  - name: GatherMarketData
+    description: "Collect market size and trends data from Google Trends, Keyword Planner. Uses automated data collection with heuristics defined in RESEARCH_PIPELINE.md. Results require manual approval until validation accuracy > 90%."
+    actor: admin
+    status: implemented
+    version: "1.0.0"
+    inputs:
+      - name: validation_id
+        type: string
+        required: true
+      - name: keywords
+        type: array
+        required: true
+    outputs:
+      - name: market_analysis
+        type: json
+        required: true
+        properties:
+          - name: market_size
+            type: number
+            required: true
+          - name: growth_rate
+            type: number
+            required: true
+          - name: search_volume
+            type: number
+            required: true
+    file_path: "src/actions/gather-market-data.ts"
+    test_file: "tests/actions/gather-market-data.test.ts"
+
+  - name: AnalyzeCompetitors
+    description: "Research and analyze competitors via Product Hunt, Crunchbase, SerpAPI, App Stores. Automated discovery with manual verification until competitor database is seeded. See RESEARCH_PIPELINE.md for saturation scoring methodology."
+    actor: admin
+    inputs:
+      - name: validation_id
+        type: string
+        required: true
+      - name: idea_description
+        type: string
+        required: true
+    outputs:
+      - name: competitor_analysis
+        type: json
+        required: true
+        properties:
+          - name: competitor_count
+            type: number
+            required: true
+          - name: top_competitors
+            type: array
+            required: true
+          - name: market_saturation
+            type: string
+            required: true
+    file_path: "src/actions/analyze-competitors.ts"
+    test_file: "tests/actions/analyze-competitors.test.ts"
+
+  - name: EvaluateSeoOpportunity
+    description: "Analyze SEO potential via Moz/Ahrefs keyword difficulty and opportunity scoring. Automated calculation with manual approval to refine scoring formula (see RESEARCH_PIPELINE.md)."
+    actor: admin
+    inputs:
+      - name: validation_id
+        type: string
+        required: true
+      - name: keywords
+        type: array
+        required: true
+    outputs:
+      - name: seo_analysis
+        type: json
+        required: true
+        properties:
+          - name: opportunity_score
+            type: number
+            required: true
+          - name: keyword_difficulty
+            type: string
+            required: true
+    file_path: "src/actions/evaluate-seo-opportunity.ts"
+    test_file: "tests/actions/evaluate-seo-opportunity.test.ts"
+
+  - name: AssessRisks
+    description: "Evaluate risks, funding needs, and success probability using heuristics from market/competitor data. Formula weights are manually tuned during Phase 1 (see RESEARCH_PIPELINE.md)."
+    actor: admin
+    inputs:
+      - name: validation_id
+        type: string
+        required: true
+      - name: idea_description
+        type: string
+        required: true
+      - name: market_analysis
+        type: json
+        required: true
+      - name: competitor_analysis
+        type: json
+        required: true
+    outputs:
+      - name: risk_assessment
+        type: json
+        required: true
+        properties:
+          - name: success_probability
+            type: number
+            required: true
+          - name: funding_required
+            type: number
+            required: true
+          - name: key_risks
+            type: array
+            required: true
+    file_path: "src/actions/assess-risks.ts"
+    test_file: "tests/actions/assess-risks.test.ts"
+
+  - name: GenerateReport
+    description: "Use AI to synthesize all data into a comprehensive report"
+    actor: admin
+    inputs:
+      - name: validation_id
+        type: string
+        required: true
+      - name: market_analysis
+        type: json
+        required: true
+      - name: competitor_analysis
+        type: json
+        required: true
+      - name: seo_analysis
+        type: json
+        required: true
+      - name: risk_assessment
+        type: json
+        required: true
+    outputs:
+      - name: report
+        type: json
+        required: true
+        properties:
+          - name: recommendation
+            type: string
+            required: true
+          - name: score
+            type: number
+            required: true
+          - name: summary
+            type: string
+            required: true
+          - name: alternatives
+            type: array
+            required: true
+    file_path: "src/actions/generate-report.ts"
+    test_file: "tests/actions/generate-report.test.ts"
+
+  - name: ReviewValidationData
+    description: "Manual review and approval of automated research data (Phase 1). Admin reviews raw data, approves/rejects/adjusts methodology, provides feedback to train algorithms. Tracks corrections for pattern analysis."
+    actor: admin
+    inputs:
+      - name: validation_id
+        type: string
+        required: true
+      - name: raw_data
+        type: json
+        required: true
+        description: "All collected research data before evaluation"
+    outputs:
+      - name: approved
+        type: boolean
+        required: true
+      - name: adjustments
+        type: json
+        required: false
+        description: "Any manual corrections made (e.g., multiplier changes, added competitors)"
+      - name: feedback
+        type: string
+        required: false
+        description: "Why adjustments were made - used to train automation"
+      - name: confidence_score
+        type: number
+        required: false
+        description: "How confident in automated methodology (0-1)"
+    file_path: "src/actions/review-validation-data.ts"
+    test_file: "tests/actions/review-validation-data.test.ts"
+    protocol:
+      type: http
+      method: POST
+      path: /api/admin/validations/:id/review
+
+  # Payment & Subscription
+  - name: CreateCheckoutSession
+    description: "Create Stripe checkout for subscription"
+    actor: founder
+    inputs:
+      - name: user_id
+        type: string
+        required: true
+      - name: tier
+        type: string
+        required: true
+    outputs:
+      - name: checkout_url
+        type: string
+        required: true
+      - name: session_id
+        type: string
+        required: true
+    file_path: "src/actions/create-checkout-session.ts"
+    test_file: "tests/actions/create-checkout-session.test.ts"
+    protocol:
+      type: http
+      method: POST
+      path: /api/checkout
+
+  - name: HandleWebhook
+    description: "Process Stripe webhook events"
+    actor: admin
+    inputs:
+      - name: event_type
+        type: string
+        required: true
+      - name: payload
+        type: json
+        required: true
+    outputs:
+      - name: processed
+        type: boolean
+        required: true
+    file_path: "src/actions/handle-webhook.ts"
+    test_file: "tests/actions/handle-webhook.test.ts"
+    protocol:
+      type: http
+      method: POST
+      path: /api/webhooks/stripe
+
+components:
+  - name: AuthService
+    description: "User authentication and session management"
+    provides_actions:
+      - CreateUser
+      - LoginUser
+    uses_models:
+      - User
+
+  - name: ValidationService
+    description: "Core validation workflow orchestration"
+    provides_actions:
+      - SubmitValidation
+      - GetValidation
+      - ListValidations
+    uses_models:
+      - Validation
+      - User
+
+  - name: ResearchEngine
+    description: "Data gathering and analysis pipeline with manual review workflow (Phase 1). Automated data collection from multiple APIs, manual approval to refine heuristics, gradual progression toward full automation. See RESEARCH_PIPELINE.md for methodology evolution."
+    provides_actions:
+      - GatherMarketData
+      - AnalyzeCompetitors
+      - EvaluateSeoOpportunity
+      - AssessRisks
+      - ReviewValidationData
+    uses_models:
+      - MarketAnalysis
+      - CompetitorAnalysis
+      - SeoAnalysis
+      - RiskAssessment
+
+  - name: ReportGenerator
+    description: "AI-powered report synthesis"
+    provides_actions:
+      - GenerateReport
+    uses_models:
+      - Validation
+      - MarketAnalysis
+      - CompetitorAnalysis
+      - SeoAnalysis
+      - RiskAssessment
+
+  - name: PaymentService
+    description: "Stripe payment and subscription handling"
+    provides_actions:
+      - CreateCheckoutSession
+      - HandleWebhook
+    uses_models:
+      - User
+
+journeys:
+  - name: Founder Validates SaaS Idea
+    actor: founder
+    description: "Complete flow from idea submission to receiving validation report"
+    test_file: "tests/journeys/validate-idea.test.ts"
+    steps:
+      - step: 1
+        component: AuthService
+        action: CreateUser
+        description: "Founder signs up for free account"
+        expect:
+          user:
+            id: "string"
+            email: "string"
+            subscription_tier: "free"
+
+      - step: 2
+        component: ValidationService
+        action: SubmitValidation
+        description: "Submit SaaS idea for validation"
+        expect:
+          validation:
+            id: "string"
+            status: "pending"
+            estimated_completion: "date"
+
+      - step: 3
+        component: ResearchEngine
+        action: GatherMarketData
+        description: "System gathers market data"
+        expect:
+          market_analysis:
+            market_size: "number"
+            growth_rate: "number"
+            search_volume: "number"
+
+      - step: 4
+        component: ResearchEngine
+        action: AnalyzeCompetitors
+        description: "System analyzes competition"
+        expect:
+          competitor_analysis:
+            competitor_count: "number"
+            market_saturation: "string"
+
+      - step: 5
+        component: ResearchEngine
+        action: EvaluateSeoOpportunity
+        description: "System evaluates SEO potential"
+        expect:
+          seo_analysis:
+            opportunity_score: "number"
+            keyword_difficulty: "string"
+
+      - step: 6
+        component: ResearchEngine
+        action: AssessRisks
+        description: "System assesses risks"
+        expect:
+          risk_assessment:
+            success_probability: "number"
+            funding_required: "number"
+            key_risks: "array"
+
+      - step: 7
+        component: ResearchEngine
+        action: ReviewValidationData
+        actor: admin
+        description: "[Phase 1 only] Admin manually reviews all gathered data, approves/adjusts methodology, provides feedback to improve algorithms. Skipped in Phase 3 when automation confidence > 85%."
+        condition: "validation_phase === 1 || confidence_score < 0.85"
+        expect:
+          approved: "boolean"
+          adjustments: "json"
+          feedback: "string"
+
+      - step: 8
+        component: ReportGenerator
+        action: GenerateReport
+        description: "AI generates comprehensive report using approved/adjusted data"
+        expect:
+          report:
+            recommendation: "string"
+            score: "number"
+            summary: "string"
+
+      - step: 9
+        component: ValidationService
+        action: GetValidation
+        description: "Founder retrieves completed report"
+        expect:
+          validation:
+            id: "string"
+            status: "completed"
+            report: "object"
+            recommendation: "string"
+
+    expected_outcome: "Founder receives actionable validation report with clear recommendation (BUILD/PIVOT/STOP)"
+
+  - name: Founder Upgrades to Paid Plan
+    actor: founder
+    description: "Free user upgrades to paid subscription for more validations"
+    test_file: "tests/journeys/upgrade-subscription.test.ts"
+    steps:
+      - step: 1
+        component: AuthService
+        action: LoginUser
+        description: "Existing user logs in"
+        expect:
+          token: "string"
+          user: "object"
+
+      - step: 2
+        component: PaymentService
+        action: CreateCheckoutSession
+        description: "Create Stripe checkout for Pro plan"
+        expect:
+          checkout_url: "string"
+          session_id: "string"
+
+      - step: 3
+        component: PaymentService
+        action: HandleWebhook
+        description: "Process successful payment webhook"
+        expect:
+          processed: "boolean"
+
+    expected_outcome: "User is upgraded to paid tier with increased validation quota"
+
+servers:
+  - name: validatestack-api
+    type: backend
+    entry_point: ./src/server.ts
+    port: 3001
+    health_endpoint: /health
+    environment:
+      NODE_ENV: development
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+      STRIPE_SECRET_KEY: "${STRIPE_SECRET_KEY}"
+      DATABASE_URL: "${DATABASE_URL}"
+
+  - name: validatestack-frontend
+    type: frontend
+    entry_point: ./frontend
+    port: 5174
+    health_endpoint: /
+    depends_on:
+      - validatestack-api
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: "http://localhost:3001"
+
+documentation:
+  - file: "RESEARCH_PIPELINE.md"
+    type: "reference"
+    required: true
+    description: "Detailed research methodology, data sources, heuristics, and manual approval workflow"
+    documents:
+      - "GatherMarketData"
+      - "AnalyzeCompetitors"
+      - "EvaluateSeoOpportunity"
+      - "AssessRisks"
+      - "ReviewValidationData"
+  - file: "IMPLEMENTATION_PLAN.md"
+    type: "planning"
+    description: "6-week implementation guide, API costs, revenue projections"
+  - file: "RELEASE_PROCESS.md"
+    type: "guide"
+    required: true
+    description: "Release management workflow with version sync, validation, and changelog management"
+  - file: "README.md"
+    type: "overview"
+    description: "Project overview, features, tech stack, getting started"
+
+versioning:
+  strategy: semver
+  current: "1.0.0"
+  schema_version: "1.0.0"
