@@ -8,6 +8,7 @@ metadata:
   development_approach: "Automated data collection → Manual approval → Gradual automation"
   slogan: "Find out if your SaaS idea is worth building - in 5 minutes"
   documentation:
+    - "CLAUDE.md - AI assistant instructions (read first for new sessions)"
     - "README.md - Project overview and setup instructions"
     - "HANDOFF.md - Complete technical context for new sessions"
     - "SESSION_SUMMARY.md - Previous session work summary"
